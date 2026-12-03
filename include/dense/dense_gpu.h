@@ -26,9 +26,9 @@
 #include <stdint.h>
 
 #define DG_VERSION_MAJOR 0
-#define DG_VERSION_MINOR 1
-#define DG_VERSION_PATCH 7
-#define DG_VERSION_STRING "0.1.7"
+#define DG_VERSION_MINOR 2
+#define DG_VERSION_PATCH 3
+#define DG_VERSION_STRING "0.2.3"
 /* 0 while experimental: no ABI stability is promised. */
 #define DG_ABI_VERSION 0
 
@@ -114,7 +114,7 @@ typedef void (*dg_gl_proc)(void);
 typedef dg_gl_proc (*dg_gl_loader_fn)(void *user, const char *name);
 
 /* Save and restore the OpenGL state the backend changes (current program,
- * shader storage buffer bindings 0..7 and the generic binding) around every
+ * indirect dispatch buffer, shader storage bindings 0..7 and their generic binding) around every
  * call. On by default; clear it when nothing else on the context depends on
  * that state, to save about thirty glGet calls per library call. */
 #define DG_CONTEXT_GL_PRESERVE_STATE ((uint32_t)0x1u)
@@ -124,6 +124,8 @@ typedef dg_gl_proc (*dg_gl_loader_fn)(void *user, const char *name);
  * Without it a dg_context_bin that supplies a value stream returns
  * DG_ERR_INVALID_ARGUMENT. On by default. */
 #define DG_CONTEXT_VALUES ((uint32_t)0x2u)
+/* Reserve a pair of uint32 words per point for optional 64-bit order keys. */
+#define DG_CONTEXT_KEYS ((uint32_t)0x20u)
 
 /* Time the stages of the work into dg_context_stats.profile_ns. Off by
  * default; it changes no result. The GPU backend calls glFinish around
@@ -136,7 +138,7 @@ typedef dg_gl_proc (*dg_gl_loader_fn)(void *user, const char *name);
 typedef struct dg_context_config {
     dg_backend backend;
     /* Hard capacities, reserved at creation. Exceeding one returns
-     * DG_ERR_CAPACITY; nothing grows afterwards. */
+     * DG_ERR_CAPACITY. dg_context_reserve can grow the capacities. */
     uint32_t max_points;
     uint32_t max_cells;
     uint32_t max_queries;   /* per job; dg_cpu_knn and dg_cpu_aggregate
@@ -222,14 +224,14 @@ DG_API const char *dg_profile_stage_string(dg_profile_stage stage);
 
 typedef struct dg_context_stats {
     dg_backend backend;
-    uint32_t point_count;
+    uint32_t point_count; /* DG_COUNT_BIN for a GPU-resident bin; see read_status */
     uint32_t cell_count;
     uint32_t jobs_in_flight;
     uint64_t bins;
     uint64_t knn_jobs;
     uint64_t aggregate_jobs;
     uint64_t field_jobs;
-    uint64_t queries;
+    uint64_t queries; /* queries of host-count jobs, excluding resident submissions */
     /* GPU backend only. */
     uint64_t gl_dispatches;
     uint64_t gl_bytes_uploaded;
@@ -361,7 +363,7 @@ typedef struct dg_knn_request {
     dg_query_set set;
     int32_t radius;
     uint32_t k;        /* 1..max_k */
-    uint32_t flags;    /* DG_KNN_* */
+    uint32_t flags;    /* DG_KNN_* and DG_JOB_DEVICE */
 } dg_knn_request;
 
 typedef struct dg_knn_output {
@@ -388,7 +390,7 @@ typedef struct dg_aggregate {
 typedef struct dg_aggregate_request {
     dg_query_set set;
     int32_t radius;
-    uint32_t flags;      /* 0 */
+    uint32_t flags;      /* 0 or DG_JOB_DEVICE */
 } dg_aggregate_request;
 
 /*
@@ -398,7 +400,7 @@ typedef struct dg_aggregate_request {
  */
 typedef struct dg_field_request {
     uint32_t group_mask;
-    uint32_t flags;      /* 0 */
+    uint32_t flags;      /* 0 or DG_JOB_DEVICE */
 } dg_field_request;
 
 /* Synchronous forms: submit, wait and collect in one call. Each uses one
@@ -436,7 +438,108 @@ DG_API dg_result dg_field(
  * work runs inside collect. Results do not depend on which is used.
  */
 typedef uint64_t dg_job;
+/* Device jobs queue work without a completion fence. poll is unsupported;
+ * collect explicitly waits. Queue consumers before release on the same GL
+ * context. Release orders their reads before subsequent slot reuse. */
+#define DG_JOB_DEVICE ((uint32_t)0x100u)
+
 #define DG_JOB_NONE ((dg_job)0)
+
+/* Caller-owned storage. Offsets and strides are bytes and word-aligned.
+ * A zero stride means 4 bytes. Supply max_points elements in each point
+ * stream, and max_queries elements in an explicit query list. */
+typedef struct dg_gl_stream {
+    uint32_t buffer;
+    uint64_t offset;
+    uint32_t stride;
+} dg_gl_stream;
+
+typedef struct dg_gl_count {
+    uint32_t value;
+    uint32_t buffer;
+    uint64_t offset;
+} dg_gl_count;
+
+/* In a query, {DG_COUNT_BIN, 0, 0} selects all points of the last bin.
+ * This mode requires first_point == 0 and no explicit list. */
+#define DG_COUNT_BIN UINT32_MAX
+
+typedef struct dg_points_gl {
+    dg_gl_count count;
+    dg_gl_stream x, y, z, group, seek;
+    dg_gl_stream value[DG_VALUE_CHANNELS];
+    dg_gl_stream key_lo, key_hi;
+} dg_points_gl;
+
+typedef struct dg_query_set_gl {
+    uint32_t first_point;
+    dg_gl_count count;
+    dg_gl_stream list;
+} dg_query_set_gl;
+
+typedef struct dg_knn_request_gl {
+    dg_query_set_gl set;
+    int32_t radius;
+    uint32_t k, flags;
+} dg_knn_request_gl;
+
+typedef struct dg_aggregate_request_gl {
+    dg_query_set_gl set;
+    int32_t radius;
+    uint32_t flags;
+} dg_aggregate_request_gl;
+
+typedef struct dg_bin_gl {
+    uint32_t cells;
+    dg_gl_stream cell_start, slot_point;
+} dg_bin_gl;
+
+#define DG_STATUS_RANGE          1u
+#define DG_STATUS_POINT_CAPACITY 2u
+#define DG_STATUS_QUERY_CAPACITY 4u
+#define DG_STATUS_CROWDED        8u
+#define DG_STATUS_QUERY_INDEX   16u
+#define DG_STATUS_PERIODIC      32u
+#define DG_CROWDED_CELL_POINTS 4096u
+
+typedef struct dg_status {
+    uint32_t flags, first_point, offending, bin_count, max_cell_points;
+    uint32_t reserved[11];
+} dg_status;
+
+#define DG_PERIODIC_X 1u
+#define DG_PERIODIC_Y 2u
+#define DG_PERIODIC_Z 4u
+
+/* Opt-in binning rules. Both key streams must be present together.
+ * Existing bin calls use clamped cells and index ties. */
+typedef struct dg_bin_options {
+    uint32_t periodic_axes;
+    dg_stream key_lo, key_hi;
+} dg_bin_options;
+DG_API dg_result dg_context_bin_ex(dg_context *, const dg_points *, const dg_grid *,
+    const dg_bin_options *);
+DG_API dg_result dg_context_bin_gl_ex(dg_context *, const dg_points_gl *, const dg_grid *,
+    uint32_t periodic_axes);
+
+/* Grow-only. After successful growth, bin again and reacquire borrowed
+ * names. A no-op or failed reserve preserves the current bin. */
+DG_API dg_result dg_context_reserve(dg_context *, uint32_t max_points,
+    uint32_t max_cells, uint32_t max_queries);
+/* Insert GL_SHADER_STORAGE_BARRIER_BIT after producing input streams.
+ * The library snapshots them on the GPU. Both submit_gl calls imply
+ * DG_JOB_DEVICE. Borrowed names are read-only. See DESIGN.md. */
+DG_API dg_result dg_context_bin_gl(dg_context *, const dg_points_gl *, const dg_grid *);
+DG_API dg_result dg_knn_submit_gl(dg_context *, const dg_knn_request_gl *, dg_job *);
+DG_API dg_result dg_aggregate_submit_gl(dg_context *, const dg_aggregate_request_gl *, dg_job *);
+DG_API dg_result dg_context_bin_buffers_gl(dg_context *, dg_bin_gl *);
+DG_API dg_result dg_context_cell_order_gl(dg_context *, dg_gl_stream out);
+DG_API dg_result dg_context_status_buffer_gl(dg_context *, dg_gl_stream *);
+DG_API dg_result dg_context_read_status(dg_context *, dg_status *);
+DG_API dg_result dg_context_clear_status(dg_context *);
+/* Effective query count (first uint32, read-only) until release or collect.
+ * Available for jobs created by the two submit_gl functions. */
+DG_API dg_result dg_job_count_buffer_gl(dg_context *, dg_job, dg_gl_stream *);
 
 DG_API dg_result dg_knn_submit(
     dg_context *context,
@@ -455,7 +558,7 @@ DG_API dg_result dg_field_submit(
 );
 
 /* DG_OK when collect will not block, DG_PENDING otherwise. Always DG_OK on
- * the CPU backend. */
+ * the CPU backend. Device jobs return DG_ERR_INVALID_ARGUMENT. */
 DG_API dg_result dg_job_poll(dg_context *context, dg_job job);
 
 /* A successful collect releases the job. After an error other than
@@ -491,7 +594,10 @@ DG_API dg_result dg_job_release(dg_context *context, dg_job job);
  *               [q + q*k, q + 3*q*k).
  *   aggregate and field: 16 words per query or cell: count, 0, then
  *               sum_x, sum_y, sum_z, sum_value[0..3] as (low, high) pairs.
- * Wait for dg_job_poll to return DG_OK, or insert your own
+ * For a device job the final storage barrier is issued by submit. With
+ * GPU counts, out_bytes is the allocated result bound and q is the actual
+ * value in dg_job_count_buffer_gl. Empty result storage may have name 0.
+ * For other jobs wait for dg_job_poll to return DG_OK, or insert your own
  * glMemoryBarrier, before reading it. DG_ERR_BACKEND_UNAVAILABLE on a CPU
  * context.
  */

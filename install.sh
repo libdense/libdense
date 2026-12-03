@@ -115,15 +115,15 @@ LIBRARIES=(
 )
 
 declare -A COMPONENT_VERSIONS=(
-    [dense_delivery]="0.4.8"
-    [dense_sim]="0.4.8"
+    [dense_delivery]="0.4.9"
+    [dense_sim]="0.4.9"
     [dense_net]="0.3.5"
     [dense_sched]="0.3.0"
     [dense_collision]="0.3.0"
     [dense_nav]="0.3.0"
     [dense_ai]="0.3.0"
     [densedb]="0.3.0"
-    [dense_gpu]="0.1.7"
+    [dense_gpu]="0.2.3"
 )
 
 HEADERS=(
@@ -331,8 +331,12 @@ if ((INSTALL_DOCS)); then
     done
 
     while IFS= read -r -d "" document; do
-        install_regular "$document" "share/doc/dense/docs/$(basename -- "$document")" 0644
-    done < <(find "$ROOT_DIR/docs" -maxdepth 1 -type f -name "*.md" -print0 | sort -z)
+        relative="${document#"$ROOT_DIR/"}"
+        install_regular "$document" "share/doc/dense/$relative" 0644
+    done < <(find "$ROOT_DIR/docs" "$ROOT_DIR/densebench" -type f -print0 | sort -z)
+    for logo in logo.png logo-square.png; do
+        install_regular "$ROOT_DIR/$logo" "share/doc/dense/$logo" 0644
+    done
 fi
 
 manifest_logical="$(logical_path "share/dense/install-manifest.txt")"

@@ -1,6 +1,6 @@
 # Platform Compatibility
 
-Release: `0.4.8` (release candidate)
+Family release `0.5.3`
 
 ## Included artifacts
 
@@ -16,9 +16,9 @@ DS_ABI_VERSION=1
 DDB_ABI_VERSION=2
 ```
 
-The aggregate SDK, `libdense_sim` and `libdense_delivery` are version 0.4.8. `libdense_net` remains
+The family is version 0.5.3. Both `libdense_sim` and `libdense_delivery` are version 0.4.9. `libdense_net` remains
 version 0.3.5; the other native modules and DenseDB remain version 0.3.0.
-Experimental `libdense_gpu` is version 0.1.7.
+Experimental `libdense_gpu` is version 0.2.3.
 Linux layout records for x86-64 and AArch64 are retained under `release/abi/`.
 
 ## Linux runtime compatibility
@@ -39,9 +39,7 @@ newer glibc. Wheels use the `linux_x86_64` platform tag, not a manylinux tag.
 The CPU backend is the default and needs nothing beyond libc. The OpenGL 4.3
 compute backend needs a context of version 4.3 or later created by the
 application and an OpenGL loader supplied through the configuration; the
-library itself links no OpenGL library. It is qualified on one machine (RTX
-3070, NVIDIA 535.261.03) and checked on Mesa llvmpipe. AMD and Intel drivers,
-Windows and WebGL/OpenGL ES are not covered.
+library itself links no OpenGL library. The current release passed CPU comparisons on Mesa 25.0.7 llvmpipe, including an OpenGL 4.3 run. Earlier releases recorded RTX 3070 results with NVIDIA 535.261.03. Physical GPU timings for 0.5.3 are pending.
 
 ## Python compatibility
 

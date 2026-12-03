@@ -1,5 +1,7 @@
 # ABI Compatibility
 
+The 0.5.3 export lists retain every symbol from the public 0.4.8 release. The experimental GPU library adds twelve entry points for resident buffers, device counts, diagnostics, ordering and capacity growth.
+
 The public headers define `DS_ABI_VERSION=1` and `DDB_ABI_VERSION=2`.
 
 Compatibility records are retained in:
@@ -14,11 +16,11 @@ release/abi/linux-aarch64.txt
 The verifier compares exported native symbols against the normalized public API
 snapshots and checks the shared-library SONAMEs. The
 `release/api/dense_sim-0.3.0.api` snapshot retains the pre-extension baseline;
-`release/api/dense_sim.api` records the 0.4.8 version of the unchanged 0.3.6 public surface.
+`release/api/dense_sim.api` records the 0.4.9 version of the unchanged 0.3.6 public surface.
 
 Within one ABI major version, consumers should still rebuild when public struct
 layout or function declarations change during a prerelease series. The current
-aggregate release is `0.4.8`, not a final 1.0 ABI commitment.
+aggregate release is `0.5.3`.
 
 ## Borrowed views
 

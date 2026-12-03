@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.3 - 2026-12-02
+
+- Keep points, counts and query results on the GPU. Spatial queries support periodic axes, stable keyed ordering and context growth.
+- Speed up dense planar aggregates by reusing exact cell sums. Packed four-channel values go directly into scatter.
+- Reject overflowing host streams, report cell-order read failures, and expose the installed GPU library as `Dense::gpu` in CMake.
+- Fix delivery ordering, session flush budgets and collision queries for long moves. Update the simulation and delivery SDKs to 0.4.9.
+
+[Release benchmarks](densebench/0.5.3/README.md).
+
 ## 0.4.8 - release candidate - 2026-11-18
 
 - Shared replication batches queue in one session lane and flush in bulk copies

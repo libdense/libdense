@@ -20,6 +20,7 @@ done < <(
         -print0 | sort -z
 ) > "$TMP_FILE"
 
+chmod 0644 -- "$TMP_FILE"
 mv -- "$TMP_FILE" "$OUTPUT"
 trap - EXIT
 printf "Wrote %s\n" "$OUTPUT"

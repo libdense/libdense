@@ -2,7 +2,7 @@
   <img src="logo.png" alt="Dense logo" width="800">
 </p>
 
-# Dense | v0.4.8 release candidate
+# Dense | v0.5.3
 
 **A high-density multiplayer state engine for all-to-all observer simulations.**
 
@@ -14,6 +14,14 @@ This release repository contains Linux x86-64 shared and static libraries,
 CPython 3.11-3.14 wheels, public C headers, documentation, and full Python,
 C++, and Rust wrapper source. Core C implementation source is not included.
 
+
+## GPU spatial queries in 0.5.3
+
+A simulation can keep points, query counts and results in OpenGL buffers across a tick. Dense planar aggregates reuse exact per-cell sums, and packed four-channel values go directly into the binning pass. The CPU backend supplies the reference results.
+
+[Release notes](docs/RELEASE-NOTES-0.5.3.md) | [GPU integration guide](docs/modules/libdense_gpu.md) | [Dense plates and measurements](densebench/0.5.3/README.md)
+
+![Moving crowd spatial tick benchmarks](densebench/0.5.3/01-moving-crowd.png)
 
 > ## The Problem
 > The difference in work of 125 players and 500 players is 16x greater. At 10,000 players work is work 6400x greater!

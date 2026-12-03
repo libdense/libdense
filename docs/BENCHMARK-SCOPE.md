@@ -1,8 +1,12 @@
 # Benchmark Scope
 
+## GPU simulation in 0.5.3
+
+The [release plates and timings](../densebench/0.5.3/README.md) cover resident spatial ticks and two end-to-end dense-life workloads on Mesa llvmpipe. Prior hardware measurements are labeled by version.
+
 ## 0.4.2 versus 0.4.4
 
-The current public comparison uses the supplied 0.4.2 release binaries and the
+The historical 0.4.4 comparison uses the supplied 0.4.2 release binaries and the
 frozen 0.4.4 default build. It includes 21 simulation conditions, six explicit
 workset departures, six shared network batches, eight complete in-process
 pipelines and eight concurrent loopback UDP pipelines. Five alternating pairs

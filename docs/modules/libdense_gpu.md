@@ -3,15 +3,16 @@
 **Exact bulk spatial queries for local simulations, on the CPU by default and
 on the GPU by request.**
 
-Status: experimental, version 0.1.7 in libdense 0.4.8. The API and ABI may
-change between releases. The module is opt-in: it is shipped as its own
-header, libraries and pkg-config file, and it is outside the bindings, the
-CMake package and the frozen API baselines. It is meant for local
-simulations; networked servers keep using libdense_sim on the CPU.
+Version 0.2.3 ships with libdense 0.5.3. The C API is experimental. CPU is the default backend. For GPU compute the application supplies an OpenGL 4.3 context and loader. Link through pkg-config or request the optional CMake component.
+
+```cmake
+find_package(Dense 0.5.3 REQUIRED COMPONENTS gpu)
+target_link_libraries(my_simulation PRIVATE Dense::gpu)
+```
 
 ```text
 include/dense/dense_gpu.h
-lib/linux-x86_64/libdense_gpu.so.0.1.7   (SONAME libdense_gpu.so.0)
+lib/linux-x86_64/libdense_gpu.so.0.2.3   (SONAME libdense_gpu.so.0)
 lib/linux-x86_64/libdense_gpu.a
 pkgconfig/libdense_gpu.pc.in
 ```
@@ -23,6 +24,51 @@ cc app.c $(pkg-config --cflags --libs libdense_gpu) -o app
 The library depends only on libc. It links neither OpenGL nor SDL: on the
 GPU it calls OpenGL through function pointers from the application's loader,
 on the application's context.
+
+## A resident simulation tick
+
+The caller owns the GL context and the simulation buffers. Here x and y are
+int32 columns, the four values are interleaved, and a shader writes the live
+population to the first word of count_buffer. Allocate every point column for
+max_points. The two application helpers in this example check a dg_result and
+enqueue the simulation's own shader, respectively.
+
+```c
+dg_points_gl points = {0};
+points.count.buffer = count_buffer;
+points.x.buffer = x_buffer;
+points.y.buffer = y_buffer;
+for (unsigned i = 0; i < DG_VALUE_CHANNELS; ++i) {
+    points.value[i] = (dg_gl_stream){value_buffer, 4u * i, 16};
+}
+dg_query_set_gl all = {0, {DG_COUNT_BIN, 0, 0}, {0}};
+dg_aggregate_request_gl sense = {all, 3072, 0};
+dg_knn_request_gl contacts = {all, 1536, 12, 0};
+dg_job a, k;
+uint32_t sums, neighbors;
+size_t bytes;
+dg_gl_stream effective;
+
+glMemoryBarrier(GL_SHADER_STORAGE_BARRIER_BIT);
+check(dg_context_bin_gl(ctx, &points, &grid));
+check(dg_aggregate_submit_gl(ctx, &sense, &a));
+check(dg_knn_submit_gl(ctx, &contacts, &k));
+check(dg_job_gl_buffer(ctx, a, &sums, &bytes));
+check(dg_job_gl_buffer(ctx, k, &neighbors, &bytes));
+check(dg_job_count_buffer_gl(ctx, k, &effective));
+enqueue_sense_shader(sums, neighbors, effective.buffer);
+check(dg_job_release(ctx, k));
+check(dg_job_release(ctx, a));
+```
+
+Use `dg_context_bin_gl_ex` with `DG_PERIODIC_X | DG_PERIODIC_Y` for a flat
+torus. To sort and break distance ties by particle ID, enable `DG_CONTEXT_KEYS`
+at context creation and supply `key_lo` and `key_hi` at byte offsets 0 and 4
+with stride 8. `dg_context_cell_order_gl` writes the permutation into an
+application buffer. `dg_context_bin_buffers_gl` exposes cell starts and point
+indices for direct cell walks.
+
+Caller-owned buffers must cover the configured capacities, including each stream's offset and stride. GPU jobs pin their bin until collect or release. Read the effective query count when consuming device-sized results. Sticky diagnostic flags report invalid device inputs. For byte layout and lifetimes see `dense_gpu.h`. For completed tick timings see the [release plates](../../densebench/0.5.3/README.md).
 
 ## Kernels
 

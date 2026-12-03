@@ -288,6 +288,8 @@ DN_API dn_raw_transport dn_loopback_authority_transport(dn_loopback_link *link);
  * UDP: non-blocking datagram socket. bind_address may be NULL (client
  * side, ephemeral port). remote_address may be NULL, in which case the
  * transport locks onto the first peer a packet is received from.
+ * Datagrams from any other endpoint are consumed and dropped; one receive
+ * drops at most 64 of them before it reports DN_AGAIN.
  * Successful receive consumes a datagram and reports the copied prefix length;
  * excess bytes are discarded (including normalized Winsock WSAEMSGSIZE).
  * A result filling packet_capacity may be truncated. Use an extra byte when
@@ -611,6 +613,10 @@ DN_API dn_session *dn_session_set_at(
  * Only active sessions are visited. max_sessions == 0 visits every session
  * that was ready at the beginning of the pass. A zero byte budget value
  * means unlimited for that budget. Returns DN_AGAIN while ready work remains.
+ * A session's flush stops at a packet boundary, so the pass can send up to
+ * one packet more than byte_budget (and a session one packet more than its
+ * share); once byte_budget is spent the pass ends, and the next ready
+ * session keeps its place in the queue for the next pass.
  */
 DN_API dn_result dn_session_set_flush_all(
     dn_session_set *set,
@@ -686,6 +692,12 @@ DN_API dn_result dn_udp_server_local_port(
 /*
  * recvfrom until EAGAIN or datagram_budget (0 = unlimited), demux by
  * endpoint, then pump only sessions touched by this receive pass.
+ * The accept and frame callbacks may call dn_udp_server_find_session and
+ * dn_udp_server_remove_session for any endpoint, their own included. A
+ * session removed from its own callback is closed at once, receives no
+ * further frames and is destroyed when that callback returns; others are
+ * destroyed at once. The callbacks must not call dn_udp_server_receive_all,
+ * dn_udp_server_flush_all or dn_udp_server_destroy.
  */
 DN_API dn_result dn_udp_server_receive_all(
     dn_udp_server *server,
@@ -767,9 +779,15 @@ DN_API dn_result dn_replication_create(
     const dn_registry *registry,
     const dn_replication_config *config
 );
+/* Destroy only after every session this batcher published to has flushed
+ * its sequenced and unreliable frames or has been destroyed: such frames
+ * borrow the arena and refer to the batcher, and flushing them afterwards
+ * reads freed memory. */
 DN_API void dn_replication_destroy(dn_replication *replication);
 
-/* Resets the arena and advances the borrow epoch. */
+/* Resets the arena and advances the borrow epoch. Flush every recipient
+ * first: a session still holding borrowed frames of the previous tick
+ * returns DN_ERR_EPOCH from its later flushes (see dn_replication_group_end). */
 DN_API dn_result dn_replication_begin_tick(
     dn_replication *replication,
     uint64_t tick

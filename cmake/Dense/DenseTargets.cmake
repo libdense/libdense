@@ -2,6 +2,19 @@
 get_filename_component(_DENSE_PREFIX "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
 set(_DENSE_INCLUDE_DIR "${_DENSE_PREFIX}/include/dense")
 
+if(EXISTS "${_DENSE_PREFIX}/lib/libdense_gpu.a" AND EXISTS "${_DENSE_INCLUDE_DIR}/dense_gpu.h")
+    if(NOT TARGET Dense::gpu)
+        add_library(Dense::gpu STATIC IMPORTED)
+        set_target_properties(Dense::gpu PROPERTIES
+            IMPORTED_LOCATION "${_DENSE_PREFIX}/lib/libdense_gpu.a"
+            INTERFACE_INCLUDE_DIRECTORIES "${_DENSE_INCLUDE_DIR}")
+    endif()
+    if(NOT TARGET Dense::libdense_gpu)
+        add_library(Dense::libdense_gpu INTERFACE IMPORTED)
+        set_property(TARGET Dense::libdense_gpu PROPERTY INTERFACE_LINK_LIBRARIES Dense::gpu)
+    endif()
+endif()
+
 if(NOT EXISTS "${_DENSE_PREFIX}/lib/libdense_sim.a")
     message(FATAL_ERROR "Dense package is incomplete: missing lib/libdense_sim.a")
 endif()

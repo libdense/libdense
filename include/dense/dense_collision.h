@@ -194,7 +194,13 @@ typedef struct dc_overlap {
     uint64_t user_data;
 } dc_overlap;
 
-/* Return false to stop the query early. */
+/* Return false to stop the query early. The callback may add, remove and
+ * move statics and bodies and run other queries, raycasts, sweeps and
+ * moves (not destroy the world): every other overlapping static and body
+ * present when the query began is still reported, once; what the callback
+ * adds or moves may or may not be. Changes made by the callbacks of a
+ * query that itself runs inside a callback can make that inner query miss
+ * or repeat an object. */
 typedef bool (*dc_overlap_fn)(void *context, const dc_overlap *overlap);
 
 DC_API dc_result dc_query_point(

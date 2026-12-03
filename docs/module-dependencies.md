@@ -35,8 +35,4 @@ These are explicit public integration seams, not permission to bypass authority 
 
 ## Experimental modules
 
-- `libdense_gpu` (0.1.7 in 0.4.8) depends on nothing: not on `dense_core`,
-  not on another module, and not on OpenGL or SDL at link time. No module
-  depends on it. This release ships it as its own header, libraries and
-  pkg-config file; it is outside the bindings, the CMake package and the
-  frozen API baselines.
+- `libdense_gpu` 0.2.3 provides CPU and OpenGL backends. Applications supply the GL loader and context. The SDK includes the C header, static and shared libraries, pkg-config file and optional `Dense::gpu` target.

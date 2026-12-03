@@ -1,11 +1,11 @@
 {
-  "release": "0.4.8",
+  "release": "0.5.3",
   "files": {
     ".gitignore": {
       "sha256": "9a1bed02e642b8d1fd53156c76093ee185f072c94f3df682a5459084377789fb"
     },
     "CHANGELOG.md": {
-      "sha256": "e802286de88a7b5251bad54884e6fed0d6406a06bca4ac56d7e62a39b1f016d2"
+      "sha256": "2a40eeb54e230fc96d997dae9d78df191c89418f6218fc17d0fa21fcabd29f30"
     },
     "COMMERCIAL-LICENSE.md": {
       "sha256": "1341f9a68c5020ffdfda36e9ccc16a46008f0d351ed790680c565d330de65708"
@@ -17,10 +17,10 @@
       "sha256": "304747dac430e031f87a1744159bea7c583f5025125bfabbac9af8ed65e068ac"
     },
     "MANIFEST.md": {
-      "sha256": "ab944ffcadb343186741f96100ba2fa75682410c9d9bcb28dd8bb8e837ccc48b"
+      "sha256": "5c5c2e4871a7858d421a5dd70e74063064a6f41285142a565c90352ebcf8b6ae"
     },
     "README.md": {
-      "sha256": "fd202af0b3358f3b027866a6e7c9d549636f87b2a6301407d9a2c1d8f9a386e3"
+      "sha256": "988d93c3c8b704f555be65df33d0159d9c691c97337ddbffac03b60edec62ae5"
     },
     "SECURITY.md": {
       "sha256": "66edc46a91e0065a0f0a37b1028838821170a2dece7a02c68f1d0280fa92a0b3"
@@ -29,19 +29,19 @@
       "sha256": "dbb69b2d601410d32c4c796112edf3f2066b7861d27708f12449b1953f66224a"
     },
     "VERSION": {
-      "sha256": "8dc19b59c6f48b20d0e0a6c88776e3ba06ec397e58c41694a785ad610ba67df2"
+      "sha256": "27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2"
     },
     "bin/linux-x86_64/arena-bot": {
-      "sha256": "85132be56fbc894cee5f6b47ea5eeac944e2dd08bb82a62957043af6ec35c75c"
+      "sha256": "96236a64c9469244fdb094694fa83d6b56194f346f3fbcf49b5f88bc3c720cb9"
     },
     "bin/linux-x86_64/arena-server": {
-      "sha256": "e5d007c20642124d3f8c182c022812115d69ac74c0ee80909986c6585d8572d7"
+      "sha256": "902f9b0e79606c0b07a98512f12148949277eda89532f14b24d386d8e5531e43"
     },
     "bin/linux-x86_64/driving-bot": {
-      "sha256": "7f27f8a1d990b4e0493d1b062f4712cc3cb9644f8765fbe990a07043e8ab9732"
+      "sha256": "ebb6bed6988ad0f82b1d5b7b00bb70bd7283718d33830482d821e65170d07aba"
     },
     "bin/linux-x86_64/driving-server": {
-      "sha256": "34bf46901a45fec3bea665651032ea6a859a5023fb3a7cfaf3748cbe0b3913da"
+      "sha256": "4e078a669b4873eefc7d3bb57297d894f5709dbf15274bab87c9e539d76f90f2"
     },
     "bindings/check_abi_coverage.py": {
       "sha256": "a8eb3bffd968749a19c42df5efd3765d4defdfd696b10e4f9d13a9344f336a6b"
@@ -85,26 +85,26 @@
     "bindings/python/benchmarks/benchmark_binding.py": {
       "sha256": "929ddd18f1cd0d043fe45f91bc6370245e3ca920d2dbc6b75e714f8d1acce7f3"
     },
-    "bindings/python/dist/dense_sim-0.4.8-cp311-cp311-linux_x86_64.whl": {
-      "sha256": "4c1b1bd4464ae3305ec1b192c2c5b7426f07dcb69096656d576436966887e332"
+    "bindings/python/dist/dense_sim-0.4.9-cp311-cp311-linux_x86_64.whl": {
+      "sha256": "d57181d9f3e747b88e1e584731f8fa02481e6c5d56e4c479ea36305d3db2d389"
     },
-    "bindings/python/dist/dense_sim-0.4.8-cp312-cp312-linux_x86_64.whl": {
-      "sha256": "760d79da4361fd69bd2c633ca5832f3a12e6031ec76108ff07fbcf89794ccd63"
+    "bindings/python/dist/dense_sim-0.4.9-cp312-cp312-linux_x86_64.whl": {
+      "sha256": "16e99640a1a859198c1c4e2579bd5bdf7424baadaa69517c6cf08a2dd0709150"
     },
-    "bindings/python/dist/dense_sim-0.4.8-cp313-cp313-linux_x86_64.whl": {
-      "sha256": "e44376bcf867ba89684c42281f9478b0fce98bd8cea0a113dd1c60603a835c0e"
+    "bindings/python/dist/dense_sim-0.4.9-cp313-cp313-linux_x86_64.whl": {
+      "sha256": "59ed3ec376ec4e2e2c7493a4d67affd5252bd7bb6a4cd725f3a6cf165efc2ebc"
     },
-    "bindings/python/dist/dense_sim-0.4.8-cp314-cp314-linux_x86_64.whl": {
-      "sha256": "302a39b1af10e1698f0db59cad4b7d3feb92a3ba4f8ef72b7130c2a17ed09d0b"
+    "bindings/python/dist/dense_sim-0.4.9-cp314-cp314-linux_x86_64.whl": {
+      "sha256": "fd6622c612f17fdd202f0f33254fbc40f1041611585e8ce215d953ba1170b1b3"
     },
     "bindings/python/pyproject.toml": {
       "sha256": "458c4c26430b0adde676a38254b422eec4bd39aa0601196231755e08ef06a3e4"
     },
     "bindings/python/setup.py": {
-      "sha256": "a2ecea2f0a5dc32c4becaddb65080d5aff5c36fd17c5331f6bf4e8a1f96b31d9"
+      "sha256": "9cbe6a06af78808936bbc718fdfa9b0d20a2b95e562138e092bc13d8399d7d3c"
     },
     "bindings/python/src/dense_sim/__init__.py": {
-      "sha256": "54f6495cfe088ed0330407366c503a5e74e7b0c22f0a2885486e51da7e2dfc8d"
+      "sha256": "0747fd7694e28f51b0247179fecfdf7bac846138729858074d24ef0be6f8e271"
     },
     "bindings/python/src/dense_sim/__init__.pyi": {
       "sha256": "921de6987bae57b8b80a3c96f106f760072d5f3084b402bd15f99976d4159b96"
@@ -119,10 +119,10 @@
       "sha256": "1d767b8a2ad21c50e841feaf328ce06ee2ca8c15cdfa0867423cf16ce56a2a7b"
     },
     "bindings/rust/Cargo.lock": {
-      "sha256": "cca231c29c1d2109c74d33be7b8eacd1680c20768eeea7dd427fec8468b2c9cd"
+      "sha256": "03ae147b61a9332a4fc2aea487edc1757dd128b89ac9bfcb41ba47326bbd9de5"
     },
     "bindings/rust/Cargo.toml": {
-      "sha256": "052d138dd6f30545ec2f2bd8813c5d5049de39f56ed4e9b8f792186ea19ae2ab"
+      "sha256": "29de6d715bf7da48c2664f8876cd1e3522a6377514b5c6a9fe7a061408aac8b5"
     },
     "bindings/rust/Makefile": {
       "sha256": "90e778159825dbd65f8d606a55ed4cb84bab64d00c58fbf136de3d355456ee46"
@@ -146,13 +146,13 @@
       "sha256": "9ec681c27ae69de904847877533f196b722e73d780c4952c7c932fb85927db55"
     },
     "cmake/Dense/DenseConfig.cmake": {
-      "sha256": "7eeed294f95e366d92481f774c6b2106ec609c62f728962716d5c4a6b9fc24fe"
+      "sha256": "38ae545181a3a3c3e351278cfd0241ab47b719c5b6cd6f8891bc0a25fdb9efbc"
     },
     "cmake/Dense/DenseConfigVersion.cmake": {
-      "sha256": "dd4a46b2c77359673b5374b707b51f43448947df94d143fc33cb90f1c7663f0e"
+      "sha256": "f03ec69f3854a73afe5a36acb823049dbfa3979a7c0e34840c4e1fcd9b5a8daa"
     },
     "cmake/Dense/DenseTargets.cmake": {
-      "sha256": "3006ae0f4a6af1d13ba481427f981acb3cb01bd5e4af8b4c9b7e2fb8ac9d3882"
+      "sha256": "f06c6ebf62682d8c4d1f77ef32e44c3c65f29c0fc3b76a4985ccbecff4626fe9"
     },
     "densebench/0.4.2/01-dense-0.3.8-vs-0.4.2-overview.png": {
       "sha256": "03595cebcac56caae481c04dec332c5e754dca387319152a13eac8dbfbbf2fcf"
@@ -284,10 +284,28 @@
       "sha256": "318388e5f0d58083ad85e0eef707da4ee1d9f7628e322e81d1eaec537bbf5ccb"
     },
     "densebench/0.4.7/README.md": {
-      "sha256": "892f134fa5384a331839b685563cd7d18e699e42e17cc74977ccd07d1372204e"
+      "sha256": "28df44e1b606cdcb27a0a169bdff03ff4418fac79b3980c1e4f2c44b4d1f563f"
     },
-    "densebench/0.4.7/libdense-v0.4.7-plates.pdf": {
-      "sha256": "07a3968c6ab655bf18af6b217bf38a5313be1debf2936bad0677a6a7c789a244"
+    "densebench/0.5.3/01-moving-crowd.png": {
+      "sha256": "bb164e198f8053c4e9d6e7bb559ca1c6d32cbda74f08c7be23947bc6c003a480"
+    },
+    "densebench/0.5.3/02-density-and-tails.png": {
+      "sha256": "50d7ab2dfd2f4d6b580a04ef6a945a444ed76da5b1470441e1aa2744eb99e4a8"
+    },
+    "densebench/0.5.3/03-dense-life.png": {
+      "sha256": "f7fa5baa4832158721d6104c67348a0689ccba5f52645a59cc3f67a3503d1ace"
+    },
+    "densebench/0.5.3/README.md": {
+      "sha256": "9a2692215bd00725510e9c840b79b1f9067fc98b678d84e049995d3ae39df193"
+    },
+    "densebench/0.5.3/dense-life-ticks.csv": {
+      "sha256": "fecf92050e88467383b2efe0115d35a7b54ef631645a9800864c29bb3e4591ff"
+    },
+    "densebench/0.5.3/libdense-v0.5.3-plates.pdf": {
+      "sha256": "5d60ef8dd9e2c8b9058c86c505cc059e22976cbb1c00be04e847884543d86cf3"
+    },
+    "densebench/0.5.3/spatial-ticks.csv": {
+      "sha256": "667ba662b43071ac0115a7b49f2e6a4628f1c888ad6bb729431ed06f4462c8bd"
     },
     "densebench/chart_dark.png": {
       "sha256": "dd253c9d366bfb598cb9866d80aacc51dfd8413fad05cc14ebd4165206f29016"
@@ -338,10 +356,10 @@
       "sha256": "4346527c1e5fabffdeef67ea23b1f41f84b55dff1ef1f82bc0b2a2389a521fa3"
     },
     "docs/ABI-COMPATIBILITY.md": {
-      "sha256": "119c0bba7630b8baec2aac4a1b0f35ceb0927d0bb419c65f474f9451499df82e"
+      "sha256": "4d1bfd35ab22f674fb4c44aba2a4b04a4b4d6f31fc621524312d22428da10b86"
     },
     "docs/BENCHMARK-SCOPE.md": {
-      "sha256": "e16a95c629ae61a9bf4056a14b1846c8a743d1e910728f8de70f1fa3b58b9451"
+      "sha256": "5635b09d4a342bd2e49c0cda6f7e08b47da7e67ae14a954a9c5ead56d2608802"
     },
     "docs/BENCHMARKS-0.4.2.md": {
       "sha256": "d62811354374a6d1c4094d17bf11fdb163337b53123b87c194451cadbd66d6d2"
@@ -353,16 +371,16 @@
       "sha256": "2cc4ea8694374b3e72edb6be0a4430a74ffc258924bbbf31e260c0e86f6ac4fa"
     },
     "docs/BINARY-LAYOUT.md": {
-      "sha256": "a3281853e68aacdec9353ffaf66bec1dea6186740f6bb7aabd79b4ffd320bd61"
+      "sha256": "33a40062bb92910d44df52564395ec3c766047a208c32abd247bba54daae70d1"
     },
     "docs/BINDINGS.md": {
-      "sha256": "0193482352ef599287acfcd86312cea6b03b7b8dd8bff5766da3e184d3de11ab"
+      "sha256": "f814951861ee90c606a0fcc7106010c2fee83481c93da115844610592aff8c9f"
     },
     "docs/DENSEDB.md": {
       "sha256": "29f1161bccab33719868df7fddb92a05bacc739e64f54712cff15a42cccfbf75"
     },
     "docs/INSTALLATION.md": {
-      "sha256": "27c5ee2956a5aaee2d4c00b9a4a9e1d19243a1db77d168db18147c753c0059b2"
+      "sha256": "6240e6cd1aa0b42639605191edb3222c2ef0b58cb9404a5a91c910878eac8e4a"
     },
     "docs/LIBDENSE-SIM.md": {
       "sha256": "29c2563528b672a0284873bda9b0ddf67af64b01536cca47e2e9173939c5d695"
@@ -371,19 +389,22 @@
       "sha256": "5863a8884c5d72a6122e3f1cd6cfa241ca1b7fafd1b9e2d0bf9acee6b7926811"
     },
     "docs/PLATFORM-COMPATIBILITY.md": {
-      "sha256": "ac5de17900ba11bddc7305b53102f4dd8b101ea52e63d2dea5138e12886638c4"
+      "sha256": "c28d309cef0d252824e31b5f1c3bb7127ead4230b05eb054502c7da8c79cfab9"
     },
     "docs/README.md": {
-      "sha256": "3b57a9950f0d3cd9e0ae34dab94dddba77212e2dcfb7b29452b546164a041f13"
+      "sha256": "9c248d4342c4019428a23276bf6588267c1bd24f25834734114dd6c1e3a48522"
     },
     "docs/RELEASE-CHECKLIST.md": {
-      "sha256": "031df821078dcfb3a160efb91edf43d7cc88c894a1ce571cf6cf94e53fb76992"
+      "sha256": "84cf0bd799183a260ae54ecf1ea95dda2789819014b27a723e9ef67f43b128e9"
     },
     "docs/RELEASE-NOTES-0.4.5.md": {
       "sha256": "b58c72ac67c037d986759a96419e06eae10df5990510bdc55f099be0562e8fff"
     },
     "docs/RELEASE-NOTES-0.4.8.md": {
       "sha256": "dcef70e345fd6e13324e65c31af53a1f5d991c7692aa1cf3dc956ac662122b07"
+    },
+    "docs/RELEASE-NOTES-0.5.3.md": {
+      "sha256": "12bd14e6a0df7cab4c05a2b1ff3bed7022a3d9f35b6d3be489de254147e49073"
     },
     "docs/SECURITY-AND-SUPPLY-CHAIN.md": {
       "sha256": "93f774f1d879075db487fca8e877042258a6315e014d62cf7e3d5e095d11adf6"
@@ -392,7 +413,7 @@
       "sha256": "88169b91727696aab31287ef6bc56bc6941aa890c0376a1e013f7e6c50131274"
     },
     "docs/compact-wire.md": {
-      "sha256": "6a6e4d20386a34905ff03f4b4e05488af560afff031de00e4a16d97580c7a369"
+      "sha256": "b5a5f55e6dfcfa4c2b5dcf0e6ad5fdc4ae7e079e4bbe41dd7475d66c3cc08436"
     },
     "docs/delivery-workers.md": {
       "sha256": "19209f90a960ead625587dda1ef4e16bffbfa129e85613c71324708828cacee2"
@@ -407,7 +428,7 @@
       "sha256": "7dd5054245ef057a2bbd6e5df2590a87681f4ca0e94a399b40f411c4782ce853"
     },
     "docs/module-dependencies.md": {
-      "sha256": "d69186017a56f013e009dafc281f57ca0edb8b9ef8ef87bbd8d2d11afb13f1cc"
+      "sha256": "441b39ffd72834a5ec9893fb07f01daa9c9e7af8838b52aba445dffa30b13228"
     },
     "docs/modules/densedb.md": {
       "sha256": "b19eda8a2bda44d58ad356e5e8467b108379e60dbf37ed8e55b612b132c1f1c0"
@@ -419,7 +440,7 @@
       "sha256": "1df3a0c70d402e5fa54e56d6f0c6cc0d9494c9715da1d543e6a0c633c9d54a21"
     },
     "docs/modules/libdense_gpu.md": {
-      "sha256": "c04122ebf66efb73c5f26f9f0433628f15dbdddddfafce6d69db50468ff6b296"
+      "sha256": "c5e331ef537bd3fc46effc023646cf2d5b7266a5db2cc4ab165c025cbb7d12b0"
     },
     "docs/modules/libdense_nav.md": {
       "sha256": "1ce78dfffc135caa0147452c948b764ad2ff086c114685f9234e80684d128ee4"
@@ -440,7 +461,7 @@
       "sha256": "ae8653ce2eaa38f5d77cc04d2f7fd6a1ed33fbdf96545e906cadbee88cc4e190"
     },
     "docs/replay-and-audit.md": {
-      "sha256": "9803d9f982682eb208c5d4874a9f52a00281326583f004d538f4a5c413df6d2b"
+      "sha256": "fedeba3fdcc87d2a8fa8dc44b1f91ed6ba7aa987da9d75ed21fe9c16dde90385"
     },
     "docs/simulation-authority.md": {
       "sha256": "28cbebf3b8f8d4cb50c3c277104c308612650e2333d25536d4b25d5faaa72c9c"
@@ -455,10 +476,10 @@
       "sha256": "fd6342912784635f6179ee726d3b4f2261c1bc1fc997a232c71c25af257cdb14"
     },
     "include/dense/dense_ai.h": {
-      "sha256": "67a353a815eb97e70f8d2071239d8753000973f3989abc93ea3cb8ef6b3550ac"
+      "sha256": "8474003c8246a3c616c0c7cf43831be8a1766e002e146bb44182526c9db25e0f"
     },
     "include/dense/dense_collision.h": {
-      "sha256": "d8388054cceb37bdefde9da69f743133f5d9386c2987a55124beebf894b3d34a"
+      "sha256": "7fc4d4058fbdb9a0647c7c79dd60635376a91597df60a88dbaabc1736d4fad0d"
     },
     "include/dense/dense_delivery.h": {
       "sha256": "a896a41fa2a1a6c6c104e9e22b16ecfe0606cb6f197773170e2b96e9be5888ef"
@@ -467,16 +488,16 @@
       "sha256": "c6a5d1ba6938cc5bd45327f51e5e67bd2e78b1dbde49c0692baae60780cf49e3"
     },
     "include/dense/dense_gpu.h": {
-      "sha256": "a0364b4d73c6befc8fe1a8f83c1b4bf88d5a0e7e39a44afd58f2a0d21a063894"
+      "sha256": "145997e5a006d47c7c1d580c180fb5776f8cbb21c8fd1cf1465368daadfdffb1"
     },
     "include/dense/dense_nav.h": {
-      "sha256": "e5f40be66a4f71f2740c12374f0f48836f2374e8c99c28874cdb757573de258a"
+      "sha256": "7ad248ddfb39b79dff8a8ae61d15198ecbba498df74a616518506f69ea6b4276"
     },
     "include/dense/dense_nav_collision_bridge.h": {
       "sha256": "78fb51345d6d4d2f9fcd2133ecc4b2b7cd9fe8367e01078b0c732feb32164d73"
     },
     "include/dense/dense_net.h": {
-      "sha256": "965105538e5388d762c36613f667e487e098137e121224f8560002147402e8b5"
+      "sha256": "36ef7dfd9a61bced7c061f5f15e24641536e57891553ef5b0cb2b043cc4b3d0a"
     },
     "include/dense/dense_net_grouped.h": {
       "sha256": "511e9d3d12fa0d224f35d9f1205381657e32476b4f846aa60a77ebac90c4b49a"
@@ -494,16 +515,16 @@
       "sha256": "56ac213e9b125f573fb6d458dc8ac4e15756039c7d5bec31035b35fca181e5ea"
     },
     "include/dense/dense_sim.h": {
-      "sha256": "c7bed08b1d06b50603251698d529c910e44ded8a72034b4632bcb8fb83653d6c"
+      "sha256": "c727ad7e0f375983caa6587acc8b2209fc9c3be1db6b76005af907a60f40d125"
     },
     "include/dense/densedb.h": {
       "sha256": "22bd8cda2c4dacad924e912e450c268905927aaa441eeac024a3af0efdce90ff"
     },
     "install.sh": {
-      "sha256": "30761f04211b3631d6ffae21662849d704766fb2c1b62b75b1dc36db6d08f661"
+      "sha256": "246a525bd1badec41ca97b74289572dde0636957864b10e1a313296d6627bf65"
     },
     "lib/linux-x86_64/libdense_ai.a": {
-      "sha256": "702ed3c6186f845db87d2427b451d58997587f6cdf646a37f20651c03920c8a3"
+      "sha256": "99cdb379acb6732962536f9488d7cfe49e93cf6e9fa629b6caffd63930a093b0"
     },
     "lib/linux-x86_64/libdense_ai.so": {
       "target": "libdense_ai.so.0"
@@ -512,10 +533,10 @@
       "target": "libdense_ai.so.0.3.0"
     },
     "lib/linux-x86_64/libdense_ai.so.0.3.0": {
-      "sha256": "14e1b8a67583c14f6f0b8130432980c911ef187a9ec3497a2a4679c47d66ddde"
+      "sha256": "a9ecf74daf016ec364596587531233a5f5609da8c77599450d9e679faccd31a9"
     },
     "lib/linux-x86_64/libdense_collision.a": {
-      "sha256": "0d695d1e11475690d832bf9109794a077ad30cf8bfd70ffcc27fe0696129710b"
+      "sha256": "345e6f33b5e0832083b04549649c5636e3f539a68460547b8de71eb5b90d283f"
     },
     "lib/linux-x86_64/libdense_collision.so": {
       "target": "libdense_collision.so.0"
@@ -524,34 +545,34 @@
       "target": "libdense_collision.so.0.3.0"
     },
     "lib/linux-x86_64/libdense_collision.so.0.3.0": {
-      "sha256": "6325b739f5eafea0f4b2fd24e2387b2709d08d1da499af28e6103a023290878a"
+      "sha256": "481e6100ec75340d23896d7a686316817ec5e08ebfaeff3045357c51d620362a"
     },
     "lib/linux-x86_64/libdense_delivery.a": {
-      "sha256": "07c68db1cce9f33d4c97b3d03deb33a444b434ab94c82cadbb3375e729218945"
+      "sha256": "584d8b554b701ac5c97c58be67cf715fec2da6d1ab92c90e8cfd00136173809a"
     },
     "lib/linux-x86_64/libdense_delivery.so": {
       "target": "libdense_delivery.so.0"
     },
     "lib/linux-x86_64/libdense_delivery.so.0": {
-      "target": "libdense_delivery.so.0.4.8"
+      "target": "libdense_delivery.so.0.4.9"
     },
-    "lib/linux-x86_64/libdense_delivery.so.0.4.8": {
-      "sha256": "0feaa780c1cacaf726073242721e6ed67e23e5e195d7df401d2dd5e7e8b25838"
+    "lib/linux-x86_64/libdense_delivery.so.0.4.9": {
+      "sha256": "6f7756075d7b5d6e928d26da2a6844c882600d8c815e1a37e2b149f0c763e6ce"
     },
     "lib/linux-x86_64/libdense_gpu.a": {
-      "sha256": "4e319552d844296e2cb95057592dc6da60ccd3f80f5c03cb7d2d397118aebaf3"
+      "sha256": "f684c72a61a26cc60a2b2193ccefce20a279edd04e3c815225df5c420e0fcc95"
     },
     "lib/linux-x86_64/libdense_gpu.so": {
       "target": "libdense_gpu.so.0"
     },
     "lib/linux-x86_64/libdense_gpu.so.0": {
-      "target": "libdense_gpu.so.0.1.7"
+      "target": "libdense_gpu.so.0.2.3"
     },
-    "lib/linux-x86_64/libdense_gpu.so.0.1.7": {
-      "sha256": "029942155b1aef2e375ede9ba818b0676e8caed93f3fdebcca5696de33e5c219"
+    "lib/linux-x86_64/libdense_gpu.so.0.2.3": {
+      "sha256": "0c4d59b8e26936f5c760b3807d23cd6476f115e9bccdbe3e5607b58b374922b0"
     },
     "lib/linux-x86_64/libdense_nav.a": {
-      "sha256": "bed71c001a765ca15c074ce86da872cd2dbd533ec10f93bdfd92afb4470a027d"
+      "sha256": "5b4b214d27a6085f047156e2293ab6225fc50f877c040ae3d3d2bf7b73479d45"
     },
     "lib/linux-x86_64/libdense_nav.so": {
       "target": "libdense_nav.so.0"
@@ -560,10 +581,10 @@
       "target": "libdense_nav.so.0.3.0"
     },
     "lib/linux-x86_64/libdense_nav.so.0.3.0": {
-      "sha256": "81c83b920946ccef1892d763e7be90a01a7e1d3b2d5cd956a484afa650409649"
+      "sha256": "27ca0c07871aa1090353e110d36275c6f8eaac9f52af0d35aacb98391e7baccf"
     },
     "lib/linux-x86_64/libdense_net.a": {
-      "sha256": "144ea16b10e6d88653bfca5397b097f92e9f67c77e2e2b10b314410ee92f1771"
+      "sha256": "f704ef6ba8e03eec5a02bf22db93c2a9c63cff915d7b28c83bf66663875c3594"
     },
     "lib/linux-x86_64/libdense_net.so": {
       "target": "libdense_net.so.0"
@@ -572,10 +593,10 @@
       "target": "libdense_net.so.0.3.5"
     },
     "lib/linux-x86_64/libdense_net.so.0.3.5": {
-      "sha256": "f172323842770f43122768c5ac0e54b9e0f3233a663d2951536b3d01a531cf1a"
+      "sha256": "7d34f80389672fdf8497ac89a8db34877bd017bc3abf83c13474d9e55a5b23c0"
     },
     "lib/linux-x86_64/libdense_sched.a": {
-      "sha256": "26fbb3f41bf0c8ca5b5702581df20b2dbc6763134b82b6372ca24df1b650169e"
+      "sha256": "dfa669c4053601b5d07c8c3508e77af49540f57ddf8bb31538376da191487d99"
     },
     "lib/linux-x86_64/libdense_sched.so": {
       "target": "libdense_sched.so.0"
@@ -584,22 +605,22 @@
       "target": "libdense_sched.so.0.3.0"
     },
     "lib/linux-x86_64/libdense_sched.so.0.3.0": {
-      "sha256": "6c903bff260a6b6244e5788c23a2f8c016184add99f732b29eb881d049cbc963"
+      "sha256": "40103ea1baf85e91c9b5ea84e261262e931200c0ed70acc8f7b55b6814efad15"
     },
     "lib/linux-x86_64/libdense_sim.a": {
-      "sha256": "7d34b7d04411f889091bb2b35301d719b55c6dd759d30a4607d394c436ea64e1"
+      "sha256": "8bfabf7a1526d0e1d3d034721cec00c15904679c13d525d45b47bca7152c0c6b"
     },
     "lib/linux-x86_64/libdense_sim.so": {
       "target": "libdense_sim.so.0"
     },
     "lib/linux-x86_64/libdense_sim.so.0": {
-      "target": "libdense_sim.so.0.4.8"
+      "target": "libdense_sim.so.0.4.9"
     },
-    "lib/linux-x86_64/libdense_sim.so.0.4.8": {
-      "sha256": "e3ef3c5c4bf339a3a0d3ee5863893312c113e2769b232f39852eff1c20298ca6"
+    "lib/linux-x86_64/libdense_sim.so.0.4.9": {
+      "sha256": "107797d67b51a4852975368022c191e8791c9e849d7426853f4d732d196f1c1c"
     },
     "lib/linux-x86_64/libdensedb.a": {
-      "sha256": "eb441d62d7adb73c63fcaccb41a68d472b8c9c631be0426733447d2ab9450ade"
+      "sha256": "25d75839e7123d65aa4d650c4927d509fde64325a256ce9d593c9517f2adc654"
     },
     "lib/linux-x86_64/libdensedb.so": {
       "target": "libdensedb.so.0"
@@ -608,7 +629,7 @@
       "target": "libdensedb.so.0.3.0"
     },
     "lib/linux-x86_64/libdensedb.so.0.3.0": {
-      "sha256": "6b6a98d48f834dde3a19c292623406e7deefacbbc2aea2a326f0a91a0d1fd05f"
+      "sha256": "e6451760008c2498d0f517a1b48f9f144e5a375bfaafaf83c2ee9e63e6031cc4"
     },
     "logo-square.png": {
       "sha256": "f0c0be8ed698bb6291aeb113e54a2811f5cf463eb0b697c6679bc1ae3daeb827"
@@ -656,7 +677,7 @@
       "sha256": "fd1e137427f81601c06852d330f9a6070efb0f4ea78f5dcb2cdc5a580001e383"
     },
     "release/abi/libdense_gpu.exports": {
-      "sha256": "265fd0ac71e41f9d2157cfb3da160b134fbad18fa3c94e0d7cb5d7815afe3a0c"
+      "sha256": "ba9a8688e637e04a4aceba162edbc8836ab2c17fadccc7429cc5fe5a6fd34db6"
     },
     "release/abi/libdense_nav.exports": {
       "sha256": "e1ee16a95349186ac5e9d9186e4b6b46d484b63313fe864b7c0fe6d73b783c17"
@@ -695,7 +716,7 @@
       "sha256": "36c47f7f6c38935bf91d7742a06adfe5f2a956778560900042cc5b80a5fa5e69"
     },
     "release/api/dense_sim.api": {
-      "sha256": "3d96bf205798137f33d3ff6818b0ca46277c3efd1936f8ba63085eec34388749"
+      "sha256": "d6d582f3959ec694825d03c5443730400af6105571b26970c818227aa3784fb6"
     },
     "release/api/densedb.api": {
       "sha256": "9d12aa12c2ddb2563ca92158d28f1384ad0ba3304aaf1b7b237f0f5b72234fbc"
@@ -775,17 +796,20 @@
     "release/validation/0.4.8-rc.json": {
       "sha256": "9bc78db003966901b0c815fbb26521ba9bb9e528cce40bfd421e3c8a503eb320"
     },
+    "release/validation/0.5.3.md": {
+      "sha256": "7710d36a123bed89c47b01b5a5b116ab46f2454e70771d69a95a5814f72aa307"
+    },
     "tools/check-content.py": {
-      "sha256": "b6f9d59a3853a1118c9d260f2ce5cfaecbda85dc331059d53e749f1d70db6d64"
+      "sha256": "d4767687369693dba2285f339ca430629f061d256a2cf44e536f838d44416b70"
     },
     "tools/generate-checksums.sh": {
-      "sha256": "f53201b8620fb6966f28c751bb948bfd122d7ea595b0ca9108ab6bfe9698f62b"
+      "sha256": "ee4bba1155a2d4a42cc594874fc925d03a37daf1c16b91df1c6bb07b6792443d"
     },
     "uninstall.sh": {
-      "sha256": "0c330296598318e72df90be74a37b94bd8c84d64a4085da49f2b5e08d95c2aa3"
+      "sha256": "59a583a1433c07d9957a4108722814b241acd2644e42eaa1ad552e08143a93d0"
     },
     "verify-release.sh": {
-      "sha256": "88b228fe56d998110db84e0a96432d0448a9d4991a54e3de03e6937ecb3b4a25"
+      "sha256": "cded2a3217bd5662765a2a433efd48cf92b6d1f001d438a4b5f3980d083d1339"
     }
   }
 }

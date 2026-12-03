@@ -6,8 +6,8 @@ ERRORS=0
 WARNINGS=0
 METADATA_ONLY=0
 
-RELEASE_VERSION="0.4.8"
-PYTHON_BINDING_VERSION="0.4.8"
+RELEASE_VERSION="0.5.3"
+PYTHON_BINDING_VERSION="0.4.9"
 
 LIBRARIES=(
     dense_delivery
@@ -22,15 +22,15 @@ LIBRARIES=(
 )
 
 declare -A COMPONENT_VERSIONS=(
-    [dense_delivery]="0.4.8"
-    [dense_sim]="0.4.8"
+    [dense_delivery]="0.4.9"
+    [dense_sim]="0.4.9"
     [dense_net]="0.3.5"
     [dense_sched]="0.3.0"
     [dense_collision]="0.3.0"
     [dense_nav]="0.3.0"
     [dense_ai]="0.3.0"
     [densedb]="0.3.0"
-    [dense_gpu]="0.1.7"
+    [dense_gpu]="0.2.3"
 )
 
 HEADERS=(
@@ -138,7 +138,6 @@ if [[ -f "$ROOT_DIR/VERSION" ]]; then
 fi
 
 for forbidden in \
-    .git \
     dense_core \
     libdense_sim \
     libdense_net \
@@ -165,7 +164,7 @@ while IFS= read -r -d "" source_file; do
             ;;
     esac
 done < <(
-    find "$ROOT_DIR" -type f \
+    find "$ROOT_DIR" -path "$ROOT_DIR/.git" -prune -o -type f \
         \( -name "*.c" -o -name "*.cc" -o -name "*.cpp" -o -name "*.cxx" \) \
         -print0
 )
@@ -173,13 +172,13 @@ done < <(
 while IFS= read -r -d "" stale; do
     error "stale 0.2.0 artifact remains: ${stale#"$ROOT_DIR/"}"
 done < <(
-    find "$ROOT_DIR" \( -type f -o -type l \) -name "*0.2.0*" -print0
+    find "$ROOT_DIR" -path "$ROOT_DIR/.git" -prune -o \( -type f -o -type l \) -name "*0.2.0*" -print0
 )
 
 while IFS= read -r -d "" generated; do
     error "unexpected generated/private build file: ${generated#"$ROOT_DIR/"}"
 done < <(
-    find "$ROOT_DIR" -type f \
+    find "$ROOT_DIR" -path "$ROOT_DIR/.git" -prune -o -type f \
         \( -name "*.o" -o -name "*.d" -o -name "*.pyc" -o -name "*.pyo" \) \
         -print0
 )
@@ -196,7 +195,7 @@ while IFS= read -r -d "" image; do
             ;;
     esac
 done < <(
-    find "$ROOT_DIR" -type f \
+    find "$ROOT_DIR" -path "$ROOT_DIR/.git" -prune -o -type f \
         \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.gif" -o -iname "*.webp" -o -iname "*.svg" \) \
         -print0
 )

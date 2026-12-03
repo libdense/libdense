@@ -122,10 +122,20 @@ for ((index = ${#installed_paths[@]} - 1; index >= 0; index--)); do
     fi
 done
 
+doc_root="$(logical_path "share/doc/dense")"
+for logical in "${installed_paths[@]}"; do
+    dir="${logical%/*}"
+    while [[ "$dir" == "$doc_root/"* && -d "$DESTDIR$dir" ]]; do
+        run_command rmdir --ignore-fail-on-non-empty -- "$DESTDIR$dir"
+        dir="${dir%/*}"
+    done
+done
 for relative_dir in \
     "share/dense" \
     "share/doc/dense/docs" \
     "share/doc/dense" \
+    "$LIBDIR/cmake/Dense" \
+    "$LIBDIR/cmake" \
     "$LIBDIR/pkgconfig" \
     "$LIBDIR" \
     "include/dense"; do

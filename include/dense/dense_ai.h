@@ -360,6 +360,14 @@ typedef dai_status (*dai_action_fn)(
     uint64_t param
 );
 
+/*
+ * Handlers run while an agent's tree is being ticked. They may query the
+ * world, perceive, add threat, draw randomness and emit intents. Adding,
+ * removing or rebinding agents, beginning a tick and running the world
+ * from a handler return DAI_ERR_STATE (they would move or free the slot,
+ * tree or cooldown stamps in use); destroying the world from a handler is
+ * not allowed. Apply such changes after the run.
+ */
 DAI_API dai_result dai_world_set_handlers(
     dai_world *world,
     dai_condition_fn condition_handler,

@@ -1,5 +1,7 @@
 # Documentation
 
+[What's new in 0.5.3](RELEASE-NOTES-0.5.3.md) | [GPU integration](modules/libdense_gpu.md) | [Release plates](../densebench/0.5.3/README.md)
+
 ## Release guides
 
 - `INSTALLATION.md` - native install, staging, uninstall, and linker setup.

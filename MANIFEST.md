@@ -1,15 +1,15 @@
 # Release Manifest
 
-Release: `0.4.8` (release candidate)
+Family release `0.5.3`
 
 Component versions:
 
 ```text
-libdense_sim, libdense_delivery:                   0.4.8
+libdense_sim, libdense_delivery:                   0.4.9
 libdense_net:                                      0.3.5
 libdense_collision, nav, sched, ai, DenseDB:       0.3.0
-libdense_gpu (experimental):                       0.1.7
-Python, C++, and Rust wrapper packages:            0.4.8
+libdense_gpu (experimental):                       0.2.3
+Python, C++, and Rust wrapper packages:            0.4.9
 ```
 
 ## Native artifacts
@@ -21,15 +21,15 @@ Nine libraries, each shipped as a versioned shared object with relative
 SONAME links plus a self-contained static archive:
 
 ```text
-lib/linux-x86_64/libdense_sim.so.0.4.8        libdense_sim.a
+lib/linux-x86_64/libdense_sim.so.0.4.9        libdense_sim.a
 lib/linux-x86_64/libdense_net.so.0.3.5        libdense_net.a
 lib/linux-x86_64/libdense_sched.so.0.3.0      libdense_sched.a
 lib/linux-x86_64/libdense_collision.so.0.3.0  libdense_collision.a
 lib/linux-x86_64/libdense_nav.so.0.3.0        libdense_nav.a
 lib/linux-x86_64/libdense_ai.so.0.3.0         libdense_ai.a
 lib/linux-x86_64/libdensedb.so.0.3.0          libdensedb.a
-lib/linux-x86_64/libdense_delivery.so.0.4.8   libdense_delivery.a
-lib/linux-x86_64/libdense_gpu.so.0.1.7        libdense_gpu.a      (experimental)
+lib/linux-x86_64/libdense_delivery.so.0.4.9   libdense_delivery.a
+lib/linux-x86_64/libdense_gpu.so.0.2.3        libdense_gpu.a      (experimental)
 ```
 
 Every shared library keeps SONAME major `0`. Unversioned and SONAME links are
@@ -67,7 +67,7 @@ include/dense/dense_gpu.h            (experimental)
 - header-only C++20 wrapper source;
 - dependency-free Rust wrapper source.
 
-The bindings and the CMake package do not cover libdense_gpu.
+The optional CMake target is `Dense::gpu`. Language bindings cover libdense_sim.
 
 ## Release records
 
@@ -77,6 +77,7 @@ release/api/        frozen API snapshots plus the dense_sim 0.3.0 baseline
 release/benchmarks/ historical 0.4.2 versus 0.4.4 comparisons and historical results
 release/validation/ the checks recorded for each published bundle
 densebench/0.4.4/   0.4.2 versus 0.4.4 comparison plates
+densebench/0.5.3/   GPU spatial ticks and dense-life plates, PDF and raw timing tables
 densebench/0.4.7/   release-candidate plates of the 0.4.7 run (0.4.5 against 0.4.7)
 ```
 

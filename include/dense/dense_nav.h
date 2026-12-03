@@ -170,7 +170,10 @@ typedef struct dnav_path dnav_path;
 DNAV_API size_t dnav_path_length(const dnav_path *path);
 DNAV_API dnav_tile dnav_path_tile(const dnav_path *path, size_t index);
 DNAV_API dnav_vec2 dnav_path_waypoint(const dnav_path *path, size_t index);
-/* Total cost in step units (10 straight / 14 diagonal, x tile cost). */
+/* Total cost in step units (10 straight / 14 diagonal, x tile cost).
+ * A* keeps costs in 32 bits: a route whose cost, or cost plus the octile
+ * estimate to the goal, would reach 2^32 - 1 is not taken, so a goal
+ * reachable only that way gives DNAV_ERR_NO_PATH. */
 DNAV_API uint64_t dnav_path_cost(const dnav_path *path);
 /* Grid version the path was computed against. */
 DNAV_API uint64_t dnav_path_version(const dnav_path *path);
@@ -470,7 +473,8 @@ typedef struct dnav_flow_sample_result {
      * DNAV_FLOW_NO_DIRECTION (goal tile or not yet reached). */
     uint8_t direction;
     /* Integer distance in step units; DNAV_FLOW_UNREACHED if the
-     * spill has not settled this tile (yet). */
+     * spill has not settled this tile (yet), or if its distance would
+     * reach DNAV_FLOW_UNREACHED (such a tile is never reached). */
     uint32_t distance;
 } dnav_flow_sample_result;
 

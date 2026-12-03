@@ -19,7 +19,7 @@ def main():
         if canonical != (ROOT / "release/api" / f"{name}.api").read_text():
             raise ValueError(f"{name} SDK header differs from the frozen public API")
     manifest = json.loads((ROOT / "release/files.json").read_text())
-    paths = {p.relative_to(ROOT).as_posix(): p for p in ROOT.rglob("*") if p.is_file() or p.is_symlink()}
+    paths = {p.relative_to(ROOT).as_posix(): p for p in ROOT.rglob("*") if p.relative_to(ROOT).parts[0] != ".git" and (p.is_file() or p.is_symlink())}
     expected = set(manifest["files"]) | {"release/files.json", "SHA256SUMS"}
     if set(paths) != expected:
         raise ValueError(f"Payload inventory differs: {sorted(set(paths) ^ expected)}")
@@ -52,8 +52,9 @@ def main():
                         raise ValueError(f"Unapproved wheel member: {name}: {member}")
         if path.suffix == ".md":
             text = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
-            for raw in re.findall(r"(?<!!)\[[^\]]*\]\(([^)]+)\)", text):
-                link = raw.split("#")[0].split()[0] if raw else ""
+            for raw in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", text):
+                link = raw.partition("#")[0].strip().split(maxsplit=1)
+                link = link[0] if link else ""
                 if not link or "://" in link or link.startswith(("mailto:", "#")):
                     continue
                 if not (path.parent / link).resolve().exists():

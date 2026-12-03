@@ -15,7 +15,7 @@
 <PREFIX>/<LIBDIR>/libdense_delivery.so*   libdense_delivery.a
 <PREFIX>/<LIBDIR>/libdense_gpu.so*        libdense_gpu.a (experimental)
 <PREFIX>/<LIBDIR>/pkgconfig/libdense_*.pc and libdensedb.pc
-<PREFIX>/<LIBDIR>/cmake/Dense/*.cmake      CMake package (not covering libdense_gpu)
+<PREFIX>/<LIBDIR>/cmake/Dense/*.cmake      CMake package with optional Dense::gpu
 <PREFIX>/share/doc/dense/*                 (unless --no-docs)
 <PREFIX>/share/dense/install-manifest.txt
 ```
